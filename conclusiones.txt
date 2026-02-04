@@ -1,0 +1,25 @@
+CONCLUSIONES - RETO PERFORMANCE (k6) - FakeStoreAPI Login
+
+1) Se implementó una prueba de carga al endpoint POST /auth/login utilizando k6,
+parametrizando credenciales desde un archivo CSV para simular múltiples usuarios.
+
+2) El escenario fue configurado para alcanzar una tasa constante de 20 TPS mediante
+el executor constant-arrival-rate, garantizando un flujo sostenido de peticiones
+independiente del número de usuarios virtuales.
+
+3) Se definieron criterios de aceptación claros mediante thresholds:
+- Percentil 95 del tiempo de respuesta menor a 1500 ms.
+- Tasa de error (http_req_failed) menor al 3% del total de peticiones.
+
+4) Se incluyeron validaciones funcionales por request:
+- Código de respuesta HTTP 200.
+- Presencia de token no vacío en el cuerpo de la respuesta.
+
+5) Se generaron reportes exportables que permiten el análisis del desempeño:
+- results.json con métricas crudas de ejecución.
+- summary.html con visualización de latencias, throughput y errores.
+
+6) Como hallazgo esperado, el comportamiento del percentil 95 puede variar
+dependiendo de condiciones de red y del entorno de ejecución; sin embargo,
+los thresholds definidos permiten determinar objetivamente si el servicio
+cumple o no con los criterios establecidos en el reto.

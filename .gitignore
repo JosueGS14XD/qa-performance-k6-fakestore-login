@@ -1,0 +1,24 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# k6 temporary files
+*.tmp
+
+# Logs
+logs/
+*.log
+
+# Environment files (if any)
+.env
+.env.*

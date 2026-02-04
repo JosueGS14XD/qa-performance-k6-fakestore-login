@@ -1,0 +1,12 @@
+{
+  "name": "qa-performance-k6-fakestore-login",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "report:html": "node node_modules/k6-reporter/dist/bundle.js k6/reports/raw/results.json -o k6/reports/html/summary.html",
+    "test:load": "k6 run --out json=k6/reports/raw/results.json k6/src/login.test.js && npm run report:html"
+  },
+  "devDependencies": {
+    "k6-reporter": "^2.4.0"
+  }
+}
